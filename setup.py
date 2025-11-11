@@ -15,7 +15,7 @@ setup(
     description='Shell utilities resembling coreutils, small, extendable and windows-friendly',
     long_description = long_description,
     long_description_content_type = 'text/markdown',
-    install_requires = ['python-dateutil','bashrange','chardet','shortwalk'],
+    install_requires = ['python-dateutil','bashrange','chardet','shortwalk','treelib'],
     entry_points={
         'console_scripts': [
             'pycat = mugicli.pycat:main',
