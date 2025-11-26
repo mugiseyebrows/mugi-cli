@@ -106,6 +106,7 @@ def main():
             while not args[i].startswith('-'):
                 globs.append(args[i])
                 i += 1
+            mode = MODE_GLOB
         elif args[i] == '--':
             i += 1
             cmd = args[i:]
