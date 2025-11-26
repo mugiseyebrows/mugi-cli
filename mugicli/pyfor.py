@@ -29,7 +29,7 @@ examples:
   pyfor -n 10 -s 10 --newline cmd /c "tasklist | pygrep python"
   pyfor -s 60 --print-time pynmap example.com -p 80
   pyfor -s 30 --newline pyfind build -mmin -0.1
-  pyfor --list pytrue pyfalse -- cmd /c ":iter: && echo yeah :iter: || echo meh :iter:"
+  pyfor --glob *.dll *.exe -- cmd /c "strings :iter: > :iter:.txt"
 
 runs command(s) n times or forever
 """)
