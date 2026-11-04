@@ -69,7 +69,8 @@ def main():
         tree = all_files(path, maxdepth)
     else:
         tree = selected_files(path, maxdepth, include, exclude)
-    tree.show()
+    text = tree.show(stdout = False)
+    print(text)
 
 if __name__ == "__main__":
     main()
