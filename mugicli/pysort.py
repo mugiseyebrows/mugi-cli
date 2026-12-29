@@ -1,6 +1,6 @@
 import argparse
 import sys
-from .shared import eprint, glob_paths, read_lines, print_lines
+from .shared import eprint, glob_paths_files
 import random
 import re
 from functools import cmp_to_key
@@ -31,17 +31,33 @@ def cmp_numeric(s1, s2):
         return -1 if s1 < s2 else 1
     return -1 if v1 < v2 else 1
     
+# todo: 
+# strip \r
+# -z (null line delimiter)
+# in place multiple files
+# int sort, float sort, ip sort
+
 def main():
     parser = argparse.ArgumentParser(description='sorts lines')
     parser.add_argument('--numeric-sort', '-n', action='store_true')
     parser.add_argument('--reverse', '-r', action='store_true')
     parser.add_argument('--random-sort', '-R', action='store_true')
     parser.add_argument('--unique', '-u', action='store_true')
+    parser.add_argument('--in-place','-i', action='store_true')
     parser.add_argument('path', nargs="*")
 
     args = parser.parse_args(expand_args())
-    paths = glob_paths(args.path)
-    lines = read_lines(paths)
+    paths = glob_paths_files(args.path)
+
+    if len(paths) != 1 and args.in_place:
+        raise ValueError('--in-place not implemented for more than one file')
+
+    lines = []
+    for path in paths:
+        with open(path, encoding='utf-8') as f:
+            lines.extend(f.readlines())
+
+    lines = [line.rstrip('\n') for line in lines]
     
     if args.random_sort:
         lines = [(line, random.random()) for line in lines]
@@ -53,16 +69,23 @@ def main():
         lines.sort()
 
     if args.unique:
-        res = [lines[0]]
         for line in lines:
-            if line != res[-1]:
+            if line not in res:
                 res.append(line)
         lines = res
 
     if args.reverse:
-        print_lines(reversed(lines))
+        it = reversed(lines)
     else:
-        print_lines(lines)
+        it = iter(lines)
+
+    if args.in_place:
+        with open(paths[0], 'w', encoding='utf-8') as f:
+            for line in it:
+                print(line, file=f)
+    else:
+        for line in it:
+            sys.stdout.buffer.write((line + "\n").encode('utf-8'))
 
 if __name__ == "__main__":
     main()
