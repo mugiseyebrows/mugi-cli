@@ -69,10 +69,7 @@ def main():
         lines.sort()
 
     if args.unique:
-        for line in lines:
-            if line not in res:
-                res.append(line)
-        lines = res
+        lines = list(dict.fromkeys(lines))
 
     if args.reverse:
         it = reversed(lines)
